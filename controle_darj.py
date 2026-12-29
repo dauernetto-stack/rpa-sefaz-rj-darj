@@ -147,7 +147,16 @@ def parse_data(valor):
 
 
 def dia_util(dia, feriados):
-    return dia.weekday() < 5 and dia not in feriados
+    fechamento_bancario = date(dia.year, 12, 31)
+
+    while fechamento_bancario.weekday() >= 5:
+        fechamento_bancario -= timedelta(days=1)
+
+    return (
+        dia.weekday() < 5
+        and dia not in feriados
+        and dia != fechamento_bancario
+    )
 
 
 def calcular_datas(entrada, hoje, feriados):

@@ -13,7 +13,16 @@ class Fechamento(unittest.TestCase):
     def test_feriado_no_ultimo_dia_util(self):
         self.assertEqual(c.calcular_datas(date(2026,10,28), date(2026,10,29), {date(2026,10,30)}), (date(2026,10,29),)*2)
     def test_dezembro_para_janeiro(self):
-        self.assertEqual(c.calcular_datas(date(2026,12,30), date(2026,12,30), {date(2027,1,1)}), (date(2026,12,31),)*2)
+        resultado = c.calcular_datas(
+            date(2026, 12, 30),
+            date(2026, 12, 30),
+            {date(2027, 1, 1)},
+        )
+
+        self.assertEqual(
+            resultado,
+            (date(2026, 12, 30), date(2026, 12, 30)),
+        )
     def test_meio_do_mes_preserva_dois_corridos(self):
         self.assertEqual(c.calcular_datas(date(2026,10,20), date(2026,10,20), set()), (date(2026,10,22),)*2)
     def test_fechamento_ja_passou_nao_retroage(self):
